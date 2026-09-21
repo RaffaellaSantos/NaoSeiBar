@@ -18,14 +18,19 @@ export default function Login() {
     console.log(response);
   };
   const handleLogin = async () => {
-    const response = await axios.post(`${API_URL}/api/Login/login`, {
-      Cpf: cpf,
-      Senha: senha,
-    });
-    if (response) {
-      router.push("/produtos");
-    } else {
-      throw new Error("falha no login" + response);
+    try {
+      const formData = new FormData();
+      formData.append("Cpf", cpf);
+      formData.append("Senha", senha);
+
+      const response = await axios.post(`${API_URL}/api/Login/login`, formData);
+      
+      if (response.data) {
+        router.push("/produtos");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Falha no login");
     }
   };
   return (
