@@ -59,13 +59,15 @@ namespace NSB_API.Controllers
                 return BadRequest("ProdutoDto não fornecido.");
             }
 
-            var produtoAtualizado = await _gestorService.AlterarProduto(id, produtoDto);
-            if (produtoAtualizado == null)
+            try
             {
-                return NotFound("Produto não encontrado.");
+                var response = await _gestorService.AlterarProduto(id, produtoDto);
+                return Ok(response);
             }
-
-            return Ok(produtoAtualizado);
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { message = ex.Message });
+            }
         }
 
         [HttpDelete("DeletarProduto/{id}")]

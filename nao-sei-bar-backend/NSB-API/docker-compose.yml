@@ -3,7 +3,7 @@ services:
     image: mysql:8.0
     container_name: nsb_mysql
     ports:
-      - "3307:3306" 
+      - "3307:3306"
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: "n5b@!"
@@ -11,4 +11,7 @@ services:
       MYSQL_USER: "nsb"
       MYSQL_PASSWORD: "n58!!"
     volumes:
-      - ./mysql:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:

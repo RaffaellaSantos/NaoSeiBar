@@ -12,15 +12,22 @@ namespace NSB_API.Controllers
         private readonly LoginService _loginService = loginService;
 
         [HttpPost("login")]
-        public async Task<Boolean> Login([FromForm] LoginDto loginDto)
+        public async Task<IActionResult> Login([FromForm] LoginDto loginDto)
         {
 
             if (!ModelState.IsValid)
             {
-                return false;
+                return Unauthorized("Dados inválidos");
             }
 
-            return await _loginService.ValidarLogin(loginDto);
+            var resultado = await _loginService.ValidarLogin(loginDto);
+
+            if (!resultado)
+            {
+                return Unauthorized("CPF ou Senha inválidos");
+            }
+
+            return Ok(true);
         }
     }
 }

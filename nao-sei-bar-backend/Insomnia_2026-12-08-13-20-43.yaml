@@ -1,0 +1,885 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: NSB API
+meta:
+  id: wrk_721297a7c5c146c799584a858e6ac085
+  created: 1796738609188
+  modified: 1796738609188
+  description: ""
+collection:
+  - url: "{{ _.baseUrl }}/api/Gestor/DeletarProduto/{{ _.productId }}"
+    name: Deletar Produto
+    meta:
+      id: req_cd1df39ca43d4e0da03e9ba32dcbf071
+      created: 1796738622071
+      modified: 1796744077851
+      isPrivate: false
+      description: ""
+      sortKey: -1796738622071
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/AlterarProduto/{{ _.productId }}"
+    name: Alterar Produto
+    meta:
+      id: req_f8fd5e6d44ea4d23a3c3274e55407ab2
+      created: 1796738628828
+      modified: 1796744046207
+      isPrivate: false
+      description: ""
+      sortKey: -1796738628828
+    method: PUT
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Nome
+          value: "{% faker 'randomProductName' %}"
+          description: ""
+          disabled: false
+        - name: Tipo
+          value: "{{ _.productType }}"
+          description: ""
+          disabled: false
+        - name: ValorVenda
+          value: "{{ _.productCost }}"
+          description: ""
+          disabled: false
+        - name: Marca
+          value: "{% faker 'randomCompanyName' %}"
+          description: ""
+          disabled: false
+        - name: Quantidade
+          value: "{{ _.productQuantity }}"
+          description: ""
+          disabled: false
+        - name: Validade
+          value: "{% faker 'randomDateFuture' %}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      preRequest: |-
+        const types = [
+        	"Cerveja",
+        	"Cachaca",
+        	"Vinho",
+        	"Vodka",
+        	"Gin",
+        	"Rum",
+        	"Whisky",
+        	"NaoAlcoolico"
+        ];
+
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        function getCost() {
+        	return Math.floor(Math.random() * (100 - 6 + 1) + 6);
+        }
+
+        const cost = getCost();
+
+        function getQuantity() {
+        	return Math.floor(Math.random() * (100 - 10 + 1) + 10);
+        }
+
+        const quantity = getQuantity();
+
+        insomnia.environment.set("productType", type);
+        insomnia.environment.set("productCost", cost);
+        insomnia.environment.set("productQuantity", quantity);
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/ListarProdutos"
+    name: Listar Produtos
+    meta:
+      id: req_f4278bd2d49c4755b20b0552c7d3e34c
+      created: 1796738631924
+      modified: 1796743126002
+      isPrivate: false
+      description: ""
+      sortKey: -1796738636083.5
+    method: GET
+    parameters:
+      - name: filtroTipo
+        value: "{{ _.productType }}"
+        description: ""
+        disabled: true
+    scripts:
+      preRequest: |-
+        const types = [
+        	"Cerveja",
+        	"Cachaca",
+        	"Vinho",
+        	"Vodka",
+        	"Gin",
+        	"Rum",
+        	"Whisky",
+        	"NaoAlcoolico"
+        ];
+
+        const type = types[Math.floor(Math.random() * types.length)];
+      afterResponse: |-
+        const jsonBody = insomnia.response.json();
+
+        const items = jsonBody.items;
+
+        const randomIndex = Math.floor(Math.random() * items.length);
+
+        const randomItem = items[randomIndex];
+
+        const id = randomItem.id;
+        const productName = randomItem.nome;
+        const productCompany = randomItem.marca;
+
+        insomnia.environment.set("productId", id);
+        insomnia.environment.set("productName", productName);
+        insomnia.environment.set("productCompany", productCompany);
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/ListarProduto/{{ _.productId }}"
+    name: Listar Produto
+    meta:
+      id: req_c63ce1704669479c9e5a6e047d3917b9
+      created: 1796738634998
+      modified: 1796743845063
+      isPrivate: false
+      description: ""
+      sortKey: -1796738634998
+    method: GET
+    scripts:
+      afterResponse: |-
+        const jsonBody = insomnia.response.json();
+
+        const productId = jsonBody.id;
+        const expectedId = insomnia.environment.get("productId");
+
+        const productName = jsonBody.nome;
+        const expectedName = insomnia.environment.get("productName");
+
+        const productCompany = jsonBody.marca;
+        const expectedCompany = insomnia.environment.get("productCompany");
+
+        insomnia.test("Os IDs devem ser iguais", () => {
+            insomnia.expect(productId).to.equal(expectedId);
+        });
+
+        insomnia.test("Os Nomes devem ser iguais", () => {
+            insomnia.expect(productName).to.equal(expectedName);
+        });
+
+        insomnia.test("As Marcas devem ser iguais", () => {
+            insomnia.expect(productCompany).to.equal(expectedCompany);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/CadastrarProduto"
+    name: Cadastrar Produto
+    meta:
+      id: req_e1081f32c50b47fe980185e4435a3302
+      created: 1796738637169
+      modified: 1796749055173
+      isPrivate: false
+      description: ""
+      sortKey: -1796738637169
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Nome
+          value: "{% faker 'randomProductName' %}"
+          description: ""
+          disabled: false
+        - name: Tipo
+          value: "{{ _.productType }}"
+          description: ""
+          disabled: false
+        - name: ValorVenda
+          value: "{{ _.productCost }}"
+          description: ""
+          disabled: false
+        - name: Marca
+          value: "{% faker 'randomCompanyName' %}"
+          description: ""
+          disabled: false
+        - name: Quantidade
+          value: "{{ _.productQuantity }}"
+          description: ""
+          disabled: false
+        - name: Validade
+          value: "{% faker 'randomDateFuture' %}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      preRequest: |-
+        const types = [
+        	"Cerveja",
+        	"Cachaca",
+        	"Vinho",
+        	"Vodka",
+        	"Gin",
+        	"Rum",
+        	"Whisky",
+        	"NaoAlcoolico"
+        ];
+
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        function getCost() {
+        	return Math.floor(Math.random() * (100 - 6 + 1) + 6);
+        }
+
+        const cost = getCost();
+
+        function getQuantity() {
+        	return Math.floor(Math.random() * (100 - 10 + 1) + 10);
+        }
+
+        const quantity = getQuantity();
+
+        insomnia.environment.set("productType", type);
+        insomnia.environment.set("productCost", cost);
+        insomnia.environment.set("productQuantity", quantity);
+      afterResponse: |-
+        
+        const jsonBody = insomnia.response.json();
+
+        const productName = jsonBody.nome;
+        insomnia.environment.set("productName", productName);
+
+        insomnia.test('Check if status is 200', () => {
+            insomnia.expect(insomnia.response.code).to.eql(200);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Login/login"
+    name: Login
+    meta:
+      id: req_87e3a794dac64af3ac303b4f86399dfd
+      created: 1796738642372
+      modified: 1796748884269
+      isPrivate: false
+      description: ""
+      sortKey: -1796738642372
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Cpf
+          value: "{{ _.userCpf }}"
+          description: ""
+          disabled: false
+        - name: Senha
+          value: "{{ _.password }}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      afterResponse: |-
+        const status = insomnia.environment.get("userStatus")
+
+        insomnia.test("O login usuário", () => {
+        	if ( status === false){
+        		insomnia.expect(insomnia.response.code).to.eql(401);
+        	} else {
+        		insomnia.expect(insomnia.response.code).to.eql(200);
+        	}
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/ListarFuncionarioPorCpf/{{ _.userCpf }}"
+    name: Listar Funcionario Por CPF
+    meta:
+      id: req_5467bd72cb3c4a448d417b5b37cc6082
+      created: 1796738653359
+      modified: 1796748537542
+      isPrivate: false
+      description: ""
+      sortKey: -1796738653359
+    method: GET
+    scripts:
+      afterResponse: |-
+        const jsonBody = insomnia.response.json();
+
+        const userCpf = jsonBody.cpf;
+        const expectedCpf = insomnia.environment.get("userCpf");
+
+        const username = jsonBody.nome;
+        const expectedName = insomnia.environment.get("username");
+
+        const userRole = jsonBody.funcao;
+        const expectedRole = insomnia.environment.get("userRole");
+
+        const userStatus = jsonBody.status;
+        insomnia.environment.set("userStatus", userStatus);
+
+        insomnia.test("Os CPFs devem ser iguais", () => {
+            insomnia.expect(userCpf).to.equal(expectedCpf);
+        });
+
+        insomnia.test("Os Nomes devem ser iguais", () => {
+            insomnia.expect(username).to.equal(expectedName);
+        });
+
+        insomnia.test("Os cargos devem ser iguais", () => {
+            insomnia.expect(userRole).to.equal(expectedRole);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/CadastrarFuncionario"
+    name: Cadastrar Funcionario
+    meta:
+      id: req_5be79b9b1cef4febbfc4a8b1fac4252b
+      created: 1796738656299
+      modified: 1796745059373
+      isPrivate: false
+      description: ""
+      sortKey: -1796738656299
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Cpf
+          value: "{{ _.cpf }}"
+          description: ""
+          disabled: false
+          multiline: false
+          type: text
+        - name: Nome
+          value: "{% faker 'randomFullName' %}"
+          description: ""
+          disabled: false
+        - name: DataNascimento
+          value: "{% faker 'randomDatePast' %}"
+          description: ""
+          disabled: false
+        - name: Funcao
+          value: "{{ _.role }}"
+          description: ""
+          disabled: false
+        - name: Salario
+          value: "{{ _.salary }}"
+          description: ""
+          disabled: false
+        - name: Status
+          value: "{% faker 'randomBoolean' %}"
+          description: ""
+          disabled: false
+        - name: DataContratacao
+          value: "{% faker 'randomDateRecent' %}"
+          description: ""
+          disabled: false
+        - name: CargaHorario
+          value: "{{ _.hour }}"
+          description: ""
+          disabled: false
+          multiline: false
+          type: text
+        - name: Telefone
+          value: "{% faker 'randomPhoneNumber' %}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      preRequest: |-
+        const roles = ["Atendente", "RH", "Financeiro", "GestorDeEstoque"];
+
+        const role = roles[Math.floor(Math.random() * roles.length)];
+
+        insomnia.environment.set("role", role);
+
+        function getSalary() {
+            return Math.floor(Math.random() * (15000 - 1500 + 1)) + 1500;
+        }
+
+        function getCPF() {
+            const numeros = Array.from({ length: 9 }, () =>
+                Math.floor(Math.random() * 10)
+            );
+
+            function calcularDigito(digitos, pesoInicial) {
+                const soma = digitos.reduce(
+                    (total, numero, index) =>
+                        total + numero * (pesoInicial - index),
+                    0
+                );
+
+                const resto = soma % 11;
+                return resto < 2 ? 0 : 11 - resto;
+            }
+
+            numeros.push(calcularDigito(numeros, 10));
+            numeros.push(calcularDigito(numeros, 11));
+
+            return numeros.join("");
+        }
+
+        function getHour() {
+        	return Math.floor(Math.random() * (40 - 6 + 1) + 6);
+        }
+
+        const cpf = getCPF();
+        const salary = getSalary();
+        const hour = getHour();
+
+        insomnia.environment.set("cpf", cpf);
+        insomnia.environment.set("salary", salary);
+        insomnia.environment.set("hour", hour);
+      afterResponse: |-
+        
+        insomnia.test('Check if status is 200', () => {
+            insomnia.expect(insomnia.response.code).to.eql(200);
+        });
+
+
+        const jsonBody = insomnia.response.json();
+
+        const userCpf = jsonBody.cpf;
+        const username = jsonBody.nome;
+        const role = jsonBody.funcao;
+        const password = jsonBody.senha;
+
+        insomnia.environment.set("userCpf", userCpf);
+        insomnia.environment.set("username", username);
+        insomnia.environment.set("userRole", role);
+        insomnia.environment.set("password", password);
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/ListarProduto/{{ _.productId }}"
+    name: Listar Produto (Mudanças)
+    meta:
+      id: req_45400c51f4e04720920d3955573d7f10
+      created: 1796744108168
+      modified: 1796744331210
+      isPrivate: false
+      description: ""
+      sortKey: -1796738625449.5
+    method: GET
+    scripts:
+      afterResponse: |-
+        const jsonBody = insomnia.response.json();
+
+        const productId = jsonBody.id;
+        const expectedId = insomnia.environment.get("productId");
+
+        const productName = jsonBody.nome;
+        const expectedName = insomnia.environment.get("productName");
+
+        const productCompany = jsonBody.marca;
+        const expectedCompany = insomnia.environment.get("productCompany");
+
+        insomnia.test("Os IDs devem ser iguais", () => {
+            insomnia.expect(productId).to.equal(expectedId);
+        });
+
+        insomnia.test("Os Nomes devem ser diferentes", () => {
+            insomnia.expect(productName).to.not.equal(expectedName);
+        });
+
+        insomnia.test("As Marcas devem ser diferentes", () => {
+            insomnia.expect(productCompany).to.not.equal(expectedCompany);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/ListarProduto/{{ _.productId }}"
+    name: Listar Produto (Error 404)
+    meta:
+      id: req_ebd8e6cb67c444ba8fed8cb815bf2145
+      created: 1796744248808
+      modified: 1796745892188
+      isPrivate: false
+      description: ""
+      sortKey: -1796738621971
+    method: GET
+    scripts:
+      afterResponse: |+
+        
+        insomnia.test('Produto não foi encontrado - 404', () => {
+            insomnia.expect(insomnia.response.code).to.eql(404);
+        });
+
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Login/login"
+    name: Login (Error 401)
+    meta:
+      id: req_bf16257c83b2497596ea5e82d9c38191
+      created: 1796745179074
+      modified: 1796748557906
+      isPrivate: false
+      description: ""
+      sortKey: -1796738639770.5
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Cpf
+          value: "{{ _.userCpf }}"
+          description: ""
+          disabled: false
+        - name: Senha
+          value: "{% faker 'randomInt' %}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      afterResponse: |
+        insomnia.test("O login negado 401 ", () => {
+            insomnia.expect(insomnia.response.code).to.eql(401);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/CadastrarProduto"
+    name: Cadastrar Produto (Mesmo Produto)
+    meta:
+      id: req_7ab769f1a17f401784218e8e1e254913
+      created: 1796746964419
+      modified: 1796749101582
+      isPrivate: false
+      description: ""
+      sortKey: -1796738636626.25
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Nome
+          value: "{{ _.productName }}"
+          description: ""
+          disabled: false
+        - name: Tipo
+          value: "{{ _.productType }}"
+          description: ""
+          disabled: false
+        - name: ValorVenda
+          value: "{{ _.productCost }}"
+          description: ""
+          disabled: false
+        - name: Marca
+          value: "{{ _.productCompany }}"
+          description: ""
+          disabled: false
+        - name: Quantidade
+          value: "{{ _.productQuantity }}"
+          description: ""
+          disabled: false
+        - name: Validade
+          value: "{% faker 'randomDateFuture' %}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      preRequest: |-
+        const types = [
+        	"Cerveja",
+        	"Cachaca",
+        	"Vinho",
+        	"Vodka",
+        	"Gin",
+        	"Rum",
+        	"Whisky",
+        	"NaoAlcoolico"
+        ];
+
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        function getCost() {
+        	return Math.floor(Math.random() * (100 - 6 + 1) + 6);
+        }
+
+        const cost = getCost();
+
+        function getQuantity() {
+        	return Math.floor(Math.random() * (100 - 10 + 1) + 10);
+        }
+
+        const quantity = getQuantity();
+
+        insomnia.environment.set("productType", type);
+        insomnia.environment.set("productCost", cost);
+        insomnia.environment.set("productQuantity", quantity);
+      afterResponse: |-
+        
+        insomnia.test('Produto já existe no banco', () => {
+            insomnia.expect(insomnia.response.code).to.eql(409);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/CadastrarProduto"
+    name: Cadastrar Produto (Valor fora do limite)
+    meta:
+      id: req_f031b8bc78ec483f9acd0c1128958ac2
+      created: 1796750195173
+      modified: 1796750310696
+      isPrivate: false
+      description: ""
+      sortKey: -1796738636897.625
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Nome
+          value: "{% faker 'randomProductName' %}"
+          description: ""
+          disabled: false
+        - name: Tipo
+          value: "{{ _.productType }}"
+          description: ""
+          disabled: false
+        - name: ValorVenda
+          value: "0"
+          description: ""
+          disabled: false
+        - name: Marca
+          value: "{% faker 'randomCompanyName' %}"
+          description: ""
+          disabled: false
+        - name: Quantidade
+          value: "{{ _.productQuantity }}"
+          description: ""
+          disabled: false
+        - name: Validade
+          value: "{% faker 'randomDateFuture' %}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      preRequest: |-
+        const types = [
+        	"Cerveja",
+        	"Cachaca",
+        	"Vinho",
+        	"Vodka",
+        	"Gin",
+        	"Rum",
+        	"Whisky",
+        	"NaoAlcoolico"
+        ];
+
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        function getCost() {
+        	return Math.floor(Math.random() * (100 - 6 + 1) + 6);
+        }
+
+        const cost = getCost();
+
+        function getQuantity() {
+        	return Math.floor(Math.random() * (100 - 10 + 1) + 10);
+        }
+
+        const quantity = getQuantity();
+
+        insomnia.environment.set("productType", type);
+        insomnia.environment.set("productCost", cost);
+        insomnia.environment.set("productQuantity", quantity);
+      afterResponse: |-
+        insomnia.test('O valor de venda deve ser maior que 1', () => {
+            insomnia.expect(insomnia.response.code).to.eql(400);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.baseUrl }}/api/Gestor/CadastrarProduto"
+    name: Cadastrar Produto (Data de validade fora do limite)
+    meta:
+      id: req_386b780eb3014a4faf204d3cfbf9c301
+      created: 1796750212576
+      modified: 1796750340919
+      isPrivate: false
+      description: ""
+      sortKey: -1796738637101.1562
+    method: POST
+    body:
+      mimeType: multipart/form-data
+      params:
+        - name: Nome
+          value: "{% faker 'randomProductName' %}"
+          description: ""
+          disabled: false
+        - name: Tipo
+          value: "{{ _.productType }}"
+          description: ""
+          disabled: false
+        - name: ValorVenda
+          value: "{{ _.productCost }}"
+          description: ""
+          disabled: false
+        - name: Marca
+          value: "{% faker 'randomCompanyName' %}"
+          description: ""
+          disabled: false
+        - name: Quantidade
+          value: "{{ _.productQuantity }}"
+          description: ""
+          disabled: false
+        - name: Validade
+          value: "{% faker 'randomDatePast' %}"
+          description: ""
+          disabled: false
+    headers:
+      - name: Content-Type
+        value: multipart/form-data
+    scripts:
+      preRequest: |-
+        const types = [
+        	"Cerveja",
+        	"Cachaca",
+        	"Vinho",
+        	"Vodka",
+        	"Gin",
+        	"Rum",
+        	"Whisky",
+        	"NaoAlcoolico"
+        ];
+
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        function getCost() {
+        	return Math.floor(Math.random() * (100 - 6 + 1) + 6);
+        }
+
+        const cost = getCost();
+
+        function getQuantity() {
+        	return Math.floor(Math.random() * (100 - 10 + 1) + 10);
+        }
+
+        const quantity = getQuantity();
+
+        insomnia.environment.set("productType", type);
+        insomnia.environment.set("productCost", cost);
+        insomnia.environment.set("productQuantity", quantity);
+      afterResponse: >-
+        insomnia.test('A data de validade deve ser maior que o dia atual.', ()
+        => {
+            insomnia.expect(insomnia.response.code).to.eql(400);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_574232489af9e38e770ae0330f75376dd38a0484
+    created: 1796738609188
+    modified: 1796750348841
+environments:
+  name: Base Environment
+  meta:
+    id: env_574232489af9e38e770ae0330f75376dd38a0484
+    created: 1796738609188
+    modified: 1796750348841
+    isPrivate: false
+  data:
+    baseUrl: http://localhost:5105
+    role: RH
+    salary: 5397
+    cpf: "21810462045"
+    userCpf: "21810462045"
+    password: "83373819"
+    hour: 32
+    productType: Vinho
+    productCost: 22
+    productQuantity: 63
+    productId: 2
+    productName: Intelligent Cotton Soap
+    productCompany: Homenick LLC
+    username: Dr. Joanna Weissnat
+    userRole: RH
+    userStatus: false

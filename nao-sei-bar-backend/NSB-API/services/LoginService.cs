@@ -13,6 +13,7 @@ namespace Nao_Sei_Bar_Backend.src.services
             if (funcionario == null) return false;
             else
             {
+                if (funcionario.Status == false) return false;
                 var funSenha = await _context.Funcionarios.SingleOrDefaultAsync(s => s.Senha == loginDto.Senha);
                 if (funSenha == null) return false;
                 else

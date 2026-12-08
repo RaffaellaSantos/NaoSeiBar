@@ -19,6 +19,10 @@ namespace NSB_API.services
                 return new BadRequestObjectResult("Dados do produto não fornecidos.");
             }
 
+            var existingProduct = await _context.Produtos.SingleOrDefaultAsync(p => p.Nome == produtoDto.Nome);
+
+            if (existingProduct != null) return new ConflictObjectResult("O produto já existe.");
+
             string cnpj = GerarCnpjAleatorio();
 
             var produto = new Produto
@@ -151,6 +155,10 @@ namespace NSB_API.services
         {
             var produto = await _context.Produtos.FindAsync(id);
             if (produto == null) return null;
+
+            var existingProduct = await _context.Produtos.SingleOrDefaultAsync(p => p.Nome == produtoDto.Nome);
+
+            if (existingProduct != null) throw new InvalidOperationException("Já existe um produto cadastrado com esses dados.");
 
             if (!string.IsNullOrEmpty(produtoDto.Nome)) produto.Nome = produtoDto.Nome;
             if (produtoDto.Tipo.HasValue) produto.Tipo = produtoDto.Tipo.Value;
