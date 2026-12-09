@@ -1,5 +1,7 @@
 # Não Sei Bar — NSB API
 
+[![Testes Backend](https://github.com/RaffaellaSantos/NaoSeiBar/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/RaffaellaSantos/NaoSeiBar/actions/workflows/backend-tests.yml)
+
 API RESTful desenvolvida para o gerenciamento operacional do **Não Sei Bar (NSB)**, contemplando o controle de funcionários, autenticação de usuários por status de ativação e gerenciamento completo (CRUD) do estoque de bebidas e produtos.
 
 ---
@@ -14,6 +16,7 @@ API RESTful desenvolvida para o gerenciamento operacional do **Não Sei Bar (NSB
   - [Automação e Geração de Massa de Dados](#automação-e-geração-de-massa-de-dados)
   - [Cenários de Teste Implementados](#cenários-de-teste-implementados)
   - [Como Executar os Testes](#como-executar-os-testes)
+- [Testes Unitários e Qualidade](#testes-unitários-e-qualidade)
 - [Como Executar o Projeto Localmente](#como-executar-o-projeto-localmente)
 
 ---
@@ -129,6 +132,28 @@ A coleção utiliza variáveis dinâmicas de ambiente (`{{ _.variavel }}`) para 
 4. Utilize o **Collection Runner** (ou execute na ordem lógica abaixo) para que as variáveis encadeadas sejam preenchidas automaticamente:
    1. `Cadastrar Funcionario` → `Listar Funcionario Por CPF` → `Login` → `Login (Error 401)`
    2. `Cadastrar Produto` → `Cadastrar Produto (Valor fora do limite)` → `Listar Produtos` → `Cadastrar Produto (Mesmo Produto)` → `Listar Produto` → `Alterar Produto` → `Listar Produto (Mudanças)` → `Deletar Produto` → `Listar Produto (Error 404)`
+
+---
+
+## Testes Unitários e Qualidade
+
+Além da coleção do Insomnia, o backend possui uma suíte de **testes unitários** (`nao-sei-bar-backend/NSB-API.Tests`) com xUnit, Moq e EF Core InMemory, que roda sem banco de dados:
+
+```bash
+cd nao-sei-bar-backend
+dotnet test NSB-API.Tests/NSB-API.Tests.csproj
+```
+
+| Métrica | Resultado |
+| :--- | :---: |
+| Testes unitários | 106 |
+| Cobertura de linhas / ramos | 96,7% / 100% |
+| Score de mutação (Stryker.NET) | 98,90% |
+
+O pipeline do GitHub Actions executa a suíte, a cobertura e o teste de mutação a cada push e pull request.
+
+- Como executar, estrutura e uso de mocks: [NSB-API.Tests/README.md](nao-sei-bar-backend/NSB-API.Tests/README.md)
+- Métricas, TDD, defeitos e análise crítica: [docs/relatorio-qualidade.md](docs/relatorio-qualidade.md)
 
 ---
 

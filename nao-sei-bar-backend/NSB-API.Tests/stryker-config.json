@@ -1,0 +1,17 @@
+{
+  "stryker-config": {
+    "project": "NSB-API.csproj",
+    "test-projects": [ "NSB-API.Tests.csproj" ],
+    "mutate": [
+      "**/*.cs",
+      "!**/Migrations/**/*.cs",
+      "!**/Program.cs"
+    ],
+    "reporters": [ "html", "json", "markdown", "progress" ],
+    "thresholds": {
+      "high": 80,
+      "low": 60,
+      "break": 60
+    }
+  }
+}

@@ -10,17 +10,9 @@ namespace Nao_Sei_Bar_Backend.src.services
         public async Task<bool> ValidarLogin(LoginDto loginDto)
         {            
             var funcionario = await _context.Funcionarios.SingleOrDefaultAsync(f => f.Cpf == loginDto.Cpf);
-            if (funcionario == null) return false;
-            else
-            {
-                if (funcionario.Status == false) return false;
-                var funSenha = await _context.Funcionarios.SingleOrDefaultAsync(s => s.Senha == loginDto.Senha);
-                if (funSenha == null) return false;
-                else
-                {
-                    return true;
-                }
-            }
+            if (funcionario == null || funcionario.Status == false) return false;
+
+            return funcionario.Senha == loginDto.Senha;
         }
 
         //public async Task CriarFuncionarioMock()
