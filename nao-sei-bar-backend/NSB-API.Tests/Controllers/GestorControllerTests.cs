@@ -27,6 +27,12 @@ namespace NSB_API.Tests.Controllers
             return produto;
         }
 
+        private static void AssertProdutoNaoEncontrado(IActionResult resultado)
+        {
+            var notFound = Assert.IsType<NotFoundObjectResult>(resultado);
+            Assert.Equal("Produto não encontrado.", notFound.Value);
+        }
+
         [Fact]
         public async Task CadastrarProduto_ComDtoNulo_RetornaBadRequest()
         {
@@ -90,8 +96,7 @@ namespace NSB_API.Tests.Controllers
         {
             var resultado = await _gestorController.ListarProduto(999);
 
-            var notFound = Assert.IsType<NotFoundObjectResult>(resultado);
-            Assert.Equal("Produto não encontrado.", notFound.Value);
+            AssertProdutoNaoEncontrado(resultado);
         }
 
         [Fact]
@@ -131,8 +136,7 @@ namespace NSB_API.Tests.Controllers
         {
             var resultado = await _gestorController.AlterarProduto(999, new ProdutoAlterDto { Nome = "Heineken 600ml" });
 
-            var notFound = Assert.IsType<NotFoundObjectResult>(resultado);
-            Assert.Equal("Produto não encontrado.", notFound.Value);
+            AssertProdutoNaoEncontrado(resultado);
         }
 
         [Fact]
@@ -163,8 +167,7 @@ namespace NSB_API.Tests.Controllers
         {
             var resultado = await _gestorController.DeletarProduto(999);
 
-            var notFound = Assert.IsType<NotFoundObjectResult>(resultado);
-            Assert.Equal("Produto não encontrado.", notFound.Value);
+            AssertProdutoNaoEncontrado(resultado);
         }
     }
 }
