@@ -14,7 +14,7 @@ namespace Nao_Sei_Bar_Backend.src.services
             else
             {
                 if (funcionario.Status == false) return false;
-                var funSenha = await _context.Funcionarios.SingleOrDefaultAsync(s => s.Senha == loginDto.Senha);
+                var funSenha = await _context.Funcionarios.SingleOrDefaultAsync(s => s.Cpf == loginDto.Cpf && s.Senha == loginDto.Senha);
                 if (funSenha == null) return false;
                 else
                 {
