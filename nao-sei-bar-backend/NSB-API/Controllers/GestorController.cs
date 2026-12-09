@@ -62,6 +62,10 @@ namespace NSB_API.Controllers
             try
             {
                 var response = await _gestorService.AlterarProduto(id, produtoDto);
+                if (response == null)
+                {
+                    return NotFound("Produto não encontrado.");
+                }
                 return Ok(response);
             }
             catch (InvalidOperationException ex)
