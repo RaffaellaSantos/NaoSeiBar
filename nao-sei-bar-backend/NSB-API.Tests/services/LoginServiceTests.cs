@@ -52,6 +52,17 @@ namespace NSB_API.Tests.services
         }
 
         [Fact]
+        public async Task ValidarLogin_ComSenhaDeOutroFuncionario_RetornaFalse()
+        {
+            await SalvarFuncionario(DadosTeste.CpfValido, "11111111");
+            await SalvarFuncionario(DadosTeste.OutroCpfValido, "22222222");
+
+            var resultado = await _loginService.ValidarLogin(new LoginDto { Cpf = DadosTeste.CpfValido, Senha = "22222222" });
+
+            Assert.False(resultado);
+        }
+
+        [Fact]
         public async Task ValidarLogin_ComFuncionarioInativo_RetornaFalse()
         {
             await SalvarFuncionario(DadosTeste.CpfValido, "12345678", status: false);
