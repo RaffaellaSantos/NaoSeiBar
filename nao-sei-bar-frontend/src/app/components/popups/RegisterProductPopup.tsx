@@ -60,15 +60,16 @@ export default function RegisterProductPopup() {
       className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50 modal-background"
       onClick={handleClickOutside} // Fecha ao clicar fora do modal
     >
-      <div className="bg-[#FBFBE2] rounded-lg shadow-lg w-[400px] h-3/5 p-6 relative flex flex-col" onClick={(e) => e.stopPropagation()}>
+      <div data-cy="modal-cadastro-produto" className="bg-[#FBFBE2] rounded-lg shadow-lg w-[400px] h-3/5 p-6 relative flex flex-col" onClick={(e) => e.stopPropagation()}>
         {/* Previne que o clique dentro do modal feche ele */}
         <h1 className="py-5 text-2xl">Cadastrar produto</h1>
         
         <p>Nome</p>
-        <input type="text" name="nome" onChange={handleChangeInput} value={product.nome} className="mb-4 p-2 rounded" />
+        <input data-cy="produto-nome" type="text" name="nome" onChange={handleChangeInput} value={product.nome} className="mb-4 p-2 rounded" />
 
         <p>Tipo</p>
         <select
+          data-cy="produto-tipo"
           name="tipo"
           value={product.tipo}
           onChange={handleChangeInput}
@@ -86,6 +87,7 @@ export default function RegisterProductPopup() {
 
         <p>Valor</p>
         <input
+          data-cy="produto-valor"
           type="number"
           name="valorVenda"
           onChange={handleChangeInput}
@@ -94,10 +96,11 @@ export default function RegisterProductPopup() {
         />
 
         <p>Marca</p>
-        <input type="text" name="marca" onChange={handleChangeInput} value={product.marca} className="mb-4 p-2 rounded" />
+        <input data-cy="produto-marca" type="text" name="marca" onChange={handleChangeInput} value={product.marca} className="mb-4 p-2 rounded" />
 
         <p>Quantidade</p>
         <input
+          data-cy="produto-quantidade"
           type="number"
           name="quantidade"
           onChange={handleChangeInput}
@@ -107,6 +110,7 @@ export default function RegisterProductPopup() {
 
         <p>Data de Validade</p>
         <input
+          data-cy="produto-validade"
           type="date"
           name="validade"
           onChange={handleChangeInput}
@@ -115,6 +119,7 @@ export default function RegisterProductPopup() {
         />
 
         <button
+          data-cy="salvar-produto"
           className="bg-foreground text-background rounded-xl p-2 mt-4"
           onClick={handleRegisterProduct}
         >

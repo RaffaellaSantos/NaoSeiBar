@@ -1,0 +1,197 @@
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.5.1                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.12.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (defeitos-conhecidos.cy.js)                                            │
+  │ Searched:       cypress/e2e/bugs-abertos/**/*.cy.js                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+Remove output folder cypress\reports\bugs-abertos
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  defeitos-conhecidos.cy.js                                                       (1 of 1)
+
+
+  Defeitos conhecidos — Autenticação
+    1) BUG001 (CT01-V1): CPF não cadastrado exibe "Usuário não cadastrado."
+    2) BUG002 (CT01-V2): senha incorreta exibe "Login inválido"
+    3) BUG003 (CT01-V3): campos vazios não enviam o formulário e sinalizam os campos obrigatórios
+
+  Defeitos conhecidos — Cadastro de produto
+    4) BUG005 (CT06): após cadastro válido, exibe "Produto cadastrado" e fecha o modal
+    5) BUG006 (CT06-V1): campo obrigatório vazio exibe "Ainda há campos obrigatórios para serem preenchidos."
+
+  Defeitos conhecidos — Consulta de produtos
+    6) BUG010 (CT10): a busca por nome exibe apenas os produtos correspondentes
+    7) BUG010 (CT10 variação inválida): busca sem correspondência não exibe produtos
+    8) NOVO-01 (RF07): um produto recém-cadastrado aparece na listagem, mesmo com mais de 10 produtos
+    9) NOVO-02 (RF07): com a API fora do ar, a tela de produtos continua utilizável
+
+
+  0 passing (1m)
+  9 failing
+
+  1) Defeitos conhecidos — Autenticação
+       BUG001 (CT01-V1): CPF não cadastrado exibe "Usuário não cadastrado.":
+     AssertionError: Timed out retrying after 6000ms: mensagem "Usuário não cadastrado." exibida ao usuário: expected false to equal true
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:20:79)
+      at <unknown> (http://localhost:3001/__cypress/runner/cypress_runner.js:99678:17)
+      at tryCatcher (http://localhost:3001/__cypress/runner/cypress_runner.js:1364:23)
+      at Promise.attempt.Promise.try (http://localhost:3001/__cypress/runner/cypress_runner.js:3872:29)
+      at Context.shouldFnWithCallback (http://localhost:3001/__cypress/runner/cypress_runner.js:99675:66)
+      at Context.shouldFn (http://localhost:3001/__cypress/runner/cypress_runner.js:99718:37)
+
+  2) Defeitos conhecidos — Autenticação
+       BUG002 (CT01-V2): senha incorreta exibe "Login inválido":
+     AssertionError: Timed out retrying after 6000ms: mensagem "Login inválido" exibida ao usuário: expected false to equal true
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:20:79)
+      at <unknown> (http://localhost:3001/__cypress/runner/cypress_runner.js:99678:17)
+      at tryCatcher (http://localhost:3001/__cypress/runner/cypress_runner.js:1364:23)
+      at Promise.attempt.Promise.try (http://localhost:3001/__cypress/runner/cypress_runner.js:3872:29)
+      at Context.shouldFnWithCallback (http://localhost:3001/__cypress/runner/cypress_runner.js:99675:66)
+      at Context.shouldFn (http://localhost:3001/__cypress/runner/cypress_runner.js:99718:37)
+
+  3) Defeitos conhecidos — Autenticação
+       BUG003 (CT01-V3): campos vazios não enviam o formulário e sinalizam os campos obrigatórios:
+     AssertionError: Timed out retrying after 6000ms: mensagem "Campos Obrigatórios para login" exibida ao usuário: expected false to equal true
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:20:79)
+      at <unknown> (http://localhost:3001/__cypress/runner/cypress_runner.js:99678:17)
+      at tryCatcher (http://localhost:3001/__cypress/runner/cypress_runner.js:1364:23)
+      at Promise.attempt.Promise.try (http://localhost:3001/__cypress/runner/cypress_runner.js:3872:29)
+      at Context.shouldFnWithCallback (http://localhost:3001/__cypress/runner/cypress_runner.js:99675:66)
+      at Context.shouldFn (http://localhost:3001/__cypress/runner/cypress_runner.js:99718:37)
+
+  4) Defeitos conhecidos — Cadastro de produto
+       BUG005 (CT06): após cadastro válido, exibe "Produto cadastrado" e fecha o modal:
+     AssertionError: Timed out retrying after 6000ms: mensagem "Produto cadastrado" exibida ao usuário: expected false to equal true
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:20:79)
+      at <unknown> (http://localhost:3001/__cypress/runner/cypress_runner.js:99678:17)
+      at tryCatcher (http://localhost:3001/__cypress/runner/cypress_runner.js:1364:23)
+      at Promise.attempt.Promise.try (http://localhost:3001/__cypress/runner/cypress_runner.js:3872:29)
+      at Context.shouldFnWithCallback (http://localhost:3001/__cypress/runner/cypress_runner.js:99675:66)
+      at Context.shouldFn (http://localhost:3001/__cypress/runner/cypress_runner.js:99718:37)
+
+  5) Defeitos conhecidos — Cadastro de produto
+       BUG006 (CT06-V1): campo obrigatório vazio exibe "Ainda há campos obrigatórios para serem preenchidos.":
+     AssertionError: Timed out retrying after 6000ms: mensagem "Ainda há campos obrigatórios para serem preenchidos." exibida ao usuário: expected false to equal true
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:20:79)
+      at <unknown> (http://localhost:3001/__cypress/runner/cypress_runner.js:99678:17)
+      at tryCatcher (http://localhost:3001/__cypress/runner/cypress_runner.js:1364:23)
+      at Promise.attempt.Promise.try (http://localhost:3001/__cypress/runner/cypress_runner.js:3872:29)
+      at Context.shouldFnWithCallback (http://localhost:3001/__cypress/runner/cypress_runner.js:99675:66)
+      at Context.shouldFn (http://localhost:3001/__cypress/runner/cypress_runner.js:99718:37)
+
+  6) Defeitos conhecidos — Consulta de produtos
+       BUG010 (CT10): a busca por nome exibe apenas os produtos correspondentes:
+
+      AssertionError: Timed out retrying after 6000ms: Too many elements found. Found '4', expected '1'.
+      + expected - actual
+
+      -4
+      +1
+      
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:129:13)
+
+  7) Defeitos conhecidos — Consulta de produtos
+       BUG010 (CT10 variação inválida): busca sem correspondência não exibe produtos:
+     AssertionError: Timed out retrying after 6000ms: Too many elements found. Found '3', expected '0'.
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:140:13)
+
+  8) Defeitos conhecidos — Consulta de produtos
+       NOVO-01 (RF07): um produto recém-cadastrado aparece na listagem, mesmo com mais de 10 produtos:
+     AssertionError: Timed out retrying after 6000ms: Expected to find content: 'Produto Cypress 1796844622618sy7f4' within the selector: '[data-cy=celula-nome]' but never did.
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:157:52)
+
+  9) Defeitos conhecidos — Consulta de produtos
+       NOVO-02 (RF07): com a API fora do ar, a tela de produtos continua utilizável:
+     AssertionError: Timed out retrying after 6000ms: Expected to find element: `[data-cy=tabela-produtos]`, but never found it.
+      at Context.eval (webpack://nao-sei-bar-frontend/./cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js:178:40)
+
+
+
+[mochawesome] Report JSON saved to cypress\reports\bugs-abertos\.jsons\mochawesome.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        9                                                                                │
+  │ Passing:      0                                                                                │
+  │ Failing:      9                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  9                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     1 minute, 17 seconds                                                             │
+  │ Spec Ran:     defeitos-conhecidos.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Autenticação -- BUG0               
+     01 (CT01-V1) CPF não cadastrado exibe Usuário não cadastrado (failed).png                      
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Autenticação -- BUG0               
+     02 (CT01-V2) senha incorreta exibe Login inválido (failed).png                                 
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Autenticação -- BUG0               
+     03 (CT01-V3) campos vazios não enviam o formulário e sinalizam os campos obrigat               
+     órios (failed).png                                                                             
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Cadastro de produto                
+     -- BUG005 (CT06) após cadastro válido, exibe Produto cadastrado e fecha o modal                
+     (failed).png                                                                                   
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Cadastro de produto                
+     -- BUG006 (CT06-V1) campo obrigatório vazio exibe Ainda há campos obrigatórios p               
+     ara serem preenchidos (failed).png                                                             
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Consulta de produtos               
+      -- BUG010 (CT10) a busca por nome exibe apenas os produtos correspondentes (fai               
+     led).png                                                                                       
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Consulta de produtos               
+      -- BUG010 (CT10 variação inválida) busca sem correspondência não exibe produtos               
+      (failed).png                                                                                  
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Consulta de produtos               
+      -- NOVO-01 (RF07) um produto recém-cadastrado aparece na listagem, mesmo com ma               
+     is de 10 produtos (failed).png                                                                 
+  -  cypress\     (1280x720)
+     screenshots\defeitos-conhecidos.cy.js\Defeitos conhecidos — Consulta de produtos               
+      -- NOVO-02 (RF07) com a API fora do ar, a tela de produtos continua utilizável                
+     (failed).png                                                                                   
+
+Start generate report process
+Read and merge jsons from "cypress\reports\bugs-abertos\.jsons"
+Enhance report
+Create HTML report
+HTML report successfully created!
+cypress\reports\bugs-abertos\index.html
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  defeitos-conhecidos.cy.js                01:17        9        -        9        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     01:17        9        -        9        -        -  
+

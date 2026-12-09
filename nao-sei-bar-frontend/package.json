@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cy:open": "cypress open",
+    "test:e2e": "cypress run",
+    "test:e2e:bugs": "cypress run --config-file cypress.bugs.config.js"
   },
   "dependencies": {
     "@emotion/react": "^11.13.5",
@@ -24,6 +27,8 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "cypress": "^16.5.1",
+    "cypress-mochawesome-reporter": "^5.0.0",
     "eslint": "^8",
     "eslint-config-next": "15.0.3",
     "postcss": "^8",

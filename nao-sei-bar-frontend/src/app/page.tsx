@@ -42,16 +42,18 @@ export default function Login() {
         <h1 className="text-6xl p-24">LOGIN</h1>
         <input
           placeholder="CPF"
+          data-cy="login-cpf"
           className="m-6"
           onChange={(e) => setCpf(e.target.value)}
         ></input>
         <input
           placeholder="Senha"
+          data-cy="login-senha"
           type="password"
           className="m-6"
           onChange={(e) => setSenha(e.target.value)}
         ></input>
-        <button onClick={handleLogin}>Entrar</button>
+        <button data-cy="login-entrar" onClick={handleLogin}>Entrar</button>
       </div>
     </div>
   );

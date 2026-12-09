@@ -63,10 +63,10 @@ function Row(props: {
 
   return (
     <>
-      <TableRow sx={{ "& > *": { borderBottom: "unset" } }}>
+      <TableRow data-cy="linha-produto" sx={{ "& > *": { borderBottom: "unset" } }}>
         {/* Colunas da tabela */}
         {columns.map((column, index) => (
-          <TableCell key={index} align={column.align || "left"}>
+          <TableCell key={index} data-cy={`celula-${column.id}`} align={column.align || "left"}>
             {column.id === "validade" ? new Date(row[column.id]).toLocaleDateString() : row[column.id]}
           </TableCell>
         ))}
@@ -107,7 +107,7 @@ function Row(props: {
           colSpan={columns.length + 1}
         >
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <Box sx={{ margin: 1 }}>
+            <Box data-cy="detalhe-lote" sx={{ margin: 1 }}>
               <Typography variant="h6" gutterBottom component="div">
                 Lote Detalhado
               </Typography>
@@ -152,12 +152,12 @@ const CollapsibleTable = ({
   return (
     <TableContainer component={Paper}>
       <div className="flex justify-end gap-8 h-10 my-6 px-5">
-        <input className="w-1/4 bg-background rounded-xl" />
-        <button className="bg-foreground text-background rounded-xl" onClick={onClick}>
+        <input data-cy="busca-produtos" className="w-1/4 bg-background rounded-xl" />
+        <button data-cy="abrir-cadastro-produto" className="bg-foreground text-background rounded-xl" onClick={onClick}>
           Cadastrar produto
         </button>
       </div>
-      <Table aria-label="collapsible table">
+      <Table data-cy="tabela-produtos" aria-label="collapsible table">
         <TableHead>
           <TableRow>
             {/* Cabeçalhos de colunas */}

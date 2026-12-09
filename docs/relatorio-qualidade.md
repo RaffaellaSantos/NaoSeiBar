@@ -4,7 +4,7 @@ Relatório da qualidade do backend do **Não Sei Bar** (`nao-sei-bar-backend/NSB
 
 - **Data de referência:** 09/12/2026
 - **Branch:** `testes-extras`
-- **Escopo:** backend .NET (`NSB-API`). O frontend Next.js não possui testes automatizados e está fora deste relatório.
+- **Escopo:** backend .NET (`NSB-API`). O frontend Next.js está fora deste relatório: seus testes de interface (Cypress) estão documentados no [README](../README.md#testes-de-interface-cypress) e em [rastreabilidade-testes-ui.md](rastreabilidade-testes-ui.md).
 
 A documentação de como executar os testes e de como os mocks foram usados está em [nao-sei-bar-backend/NSB-API.Tests/README.md](../nao-sei-bar-backend/NSB-API.Tests/README.md).
 

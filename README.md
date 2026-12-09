@@ -16,6 +16,7 @@ API RESTful desenvolvida para o gerenciamento operacional do **Não Sei Bar (NSB
   - [Automação e Geração de Massa de Dados](#automação-e-geração-de-massa-de-dados)
   - [Cenários de Teste Implementados](#cenários-de-teste-implementados)
   - [Como Executar os Testes](#como-executar-os-testes)
+- [Testes de Interface (Cypress)](#testes-de-interface-cypress)
 - [Testes Unitários e Qualidade](#testes-unitários-e-qualidade)
 - [Como Executar o Projeto Localmente](#como-executar-o-projeto-localmente)
 
@@ -132,6 +133,84 @@ A coleção utiliza variáveis dinâmicas de ambiente (`{{ _.variavel }}`) para 
 4. Utilize o **Collection Runner** (ou execute na ordem lógica abaixo) para que as variáveis encadeadas sejam preenchidas automaticamente:
    1. `Cadastrar Funcionario` → `Listar Funcionario Por CPF` → `Login` → `Login (Error 401)`
    2. `Cadastrar Produto` → `Cadastrar Produto (Valor fora do limite)` → `Listar Produtos` → `Cadastrar Produto (Mesmo Produto)` → `Listar Produto` → `Alterar Produto` → `Listar Produto (Mudanças)` → `Deletar Produto` → `Listar Produto (Error 404)`
+
+---
+
+## Testes de Interface (Cypress)
+
+Suíte de testes funcionais de interface (E2E) escrita com **Cypress 16**. Fica em [`nao-sei-bar-frontend/cypress`](nao-sei-bar-frontend/cypress) e cobre os três fluxos críticos que o frontend oferece. Os testes usam o sistema real: a tela no navegador, a API e o banco.
+
+| Fluxo crítico | Arquivo | Testes | Casos manuais |
+| :--- | :--- | :---: | :--- |
+| 1. Autenticação (login, conta inativa, sair) | [`fluxos/01-autenticacao.cy.js`](nao-sei-bar-frontend/cypress/e2e/fluxos/01-autenticacao.cy.js) | 6 | CT01, CT02 |
+| 2. Cadastro de produto | [`fluxos/02-cadastro-produto.cy.js`](nao-sei-bar-frontend/cypress/e2e/fluxos/02-cadastro-produto.cy.js) | 16 | CT06, CT07, CT08, CT09 |
+| 3. Consulta de produtos | [`fluxos/03-consulta-produtos.cy.js`](nao-sei-bar-frontend/cypress/e2e/fluxos/03-consulta-produtos.cy.js) | 3 | CT21, RF07 |
+| Defeitos conhecidos (bugs abertos) | [`bugs-abertos/defeitos-conhecidos.cy.js`](nao-sei-bar-frontend/cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js) | 9 | CT01, CT06, CT10, RF07 |
+
+A suíte principal (fluxos) deve passar inteira. A suíte de **defeitos conhecidos** verifica o comportamento esperado pelo Plano de Teste nos pontos onde há bug aberto no Bug Report. Por isso ela **falha de propósito** enquanto os bugs não forem corrigidos: cada falha é a evidência de um defeito.
+
+### Pré-requisitos
+
+- **Node.js 20+** e npm (testado com Node 24 e npm 11)
+- **Docker** (MySQL) e **.NET SDK 10** com a ferramenta `dotnet-ef` (`dotnet tool install --global dotnet-ef`)
+- API e frontend em execução, conforme os passos abaixo
+
+### Instalação
+
+```bash
+cd nao-sei-bar-frontend
+npm ci
+npx cypress install   # baixa o binário do Cypress: o npm 11 não executa o postinstall do pacote
+```
+
+### Execução
+
+Use três terminais, a partir da raiz do repositório:
+
+```bash
+# Terminal 1 — banco e API (http://localhost:5105)
+cd nao-sei-bar-backend/NSB-API
+docker compose up -d
+dotnet ef database update
+dotnet run --launch-profile http
+
+# Terminal 2 — frontend (http://localhost:3000)
+cd nao-sei-bar-frontend
+npm run dev
+
+# Terminal 3 — testes
+cd nao-sei-bar-frontend
+npm run test:e2e        # suíte principal: 3 fluxos críticos (25 testes)
+npm run test:e2e:bugs   # defeitos conhecidos (9 testes; falham enquanto os bugs estiverem abertos)
+npm run cy:open         # modo interativo (opcional)
+```
+
+Os testes criam a própria massa de dados pela API: funcionários com CPF válido gerado na hora e produtos com nome único. Assim, não dependem de dados pré-existentes nem da ordem de execução. Os produtos criados são excluídos ao fim de cada teste. Os funcionários permanecem na base, porque a API não tem endpoint de exclusão.
+
+Para usar outros endereços, defina as variáveis `CYPRESS_BASE_URL` (frontend) e `NSB_API_URL` (API usada pelos testes) antes do comando. Ao subir o frontend, defina também `NEXT_PUBLIC_API_URL` com a mesma URL da API.
+
+### Boas práticas aplicadas
+
+- **Seletores estáveis:** atributos `data-cy` adicionados aos elementos da tela, sem depender de classes CSS ou textos.
+- **Sem esperas fixas:** o teste aguarda as requisições reais com `cy.intercept` e `cy.wait('@alias')`. As asserções usam a nova tentativa automática do Cypress.
+- **Asserções em três níveis:** o que a tela mostra, o status e o corpo da resposta da API, e a confirmação, via API, de que o produto foi ou não gravado.
+- **Cenários negativos:** credenciais inválidas, conta inativa, campos obrigatórios vazios, produto duplicado e valores fora dos limites (Análise de Valor-Limite).
+- **Stubs pontuais:** só em dois cenários impossíveis de reproduzir com a base real, o estoque vazio e a API fora do ar.
+
+### Evidência de execução
+
+Última execução: 09/12/2026, Cypress 16.5.1, Electron headless.
+
+| Suíte | Resultado | Relatório HTML (mochawesome) | Log do console |
+| :--- | :--- | :--- | :--- |
+| Fluxos críticos | **25 de 25 passaram** | [`reports/fluxos/index.html`](nao-sei-bar-frontend/cypress/reports/fluxos/index.html) | [`execucao.log`](nao-sei-bar-frontend/cypress/reports/fluxos/execucao.log) |
+| Defeitos conhecidos | **9 falhas esperadas** (bugs abertos) | [`reports/bugs-abertos/index.html`](nao-sei-bar-frontend/cypress/reports/bugs-abertos/index.html) | [`execucao.log`](nao-sei-bar-frontend/cypress/reports/bugs-abertos/execucao.log) |
+
+Os relatórios são regenerados a cada execução. O relatório HTML traz o resultado de cada teste e as capturas de tela das falhas.
+
+### Rastreabilidade
+
+A tabela que liga cada teste ao caso de teste manual (Entrega 1), ao requisito e ao bug está em [docs/rastreabilidade-testes-ui.md](docs/rastreabilidade-testes-ui.md).
 
 ---
 
