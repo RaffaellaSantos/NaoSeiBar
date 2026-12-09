@@ -127,6 +127,15 @@ namespace NSB_API.Tests.Controllers
         }
 
         [Fact]
+        public async Task AlterarProduto_ComIdInexistente_RetornaNotFound()
+        {
+            var resultado = await _gestorController.AlterarProduto(999, new ProdutoAlterDto { Nome = "Heineken 600ml" });
+
+            var notFound = Assert.IsType<NotFoundObjectResult>(resultado);
+            Assert.Equal("Produto não encontrado.", notFound.Value);
+        }
+
+        [Fact]
         public async Task AlterarProduto_ComNomeDuplicado_RetornaConflict()
         {
             await SalvarProduto(DadosTeste.CriarProduto(nome: "Skol"));
