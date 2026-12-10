@@ -1,6 +1,6 @@
 # NSB-API.Tests — Testes Unitários da NSB API
 
-Suíte de testes unitários do backend (`NSB-API`), escrita com **xUnit**, **Moq** e **EF Core InMemory**. Complementa a coleção de testes de API do Insomnia descrita no [README principal](../../README.md).
+Suíte de testes unitários do backend (`NSB-API`), escrita com **xUnit**, **Moq** e **EF Core InMemory**. Complementa as outras duas camadas de teste do projeto, descritas no [README principal](../../README.md#visão-geral-dos-testes): a coleção de testes de API do **Insomnia** e os testes de interface (E2E) com **Cypress**, que exercitam o frontend, a API e o MySQL juntos.
 
 O relatório de métricas, defeitos e análise crítica está em [docs/relatorio-qualidade.md](../../docs/relatorio-qualidade.md).
 

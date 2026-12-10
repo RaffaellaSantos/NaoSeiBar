@@ -13,6 +13,7 @@ export default function Navbar() {
       <Image src={Martini} alt="Martini" />
       <div className="flex gap-5">
         <button
+          data-cy="botao-sair"
           onClick={() => {
             router.replace("/");
           }}

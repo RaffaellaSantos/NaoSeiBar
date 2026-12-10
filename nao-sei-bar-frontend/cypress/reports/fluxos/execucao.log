@@ -1,0 +1,156 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.5.1                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.12.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          3 found (01-autenticacao.cy.js, 02-cadastro-produto.cy.js, 03-consulta-produto │
+  │                 s.cy.js)                                                                       │
+  │ Searched:       cypress/e2e/fluxos/**/*.cy.js                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+Remove output folder C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  01-autenticacao.cy.js                                                           (1 of 3)
+
+
+  Fluxo 1 — Autenticação (RF02, RF04)
+    √ CT01 / CT02-R1: autoriza o acesso com CPF cadastrado, senha correta e conta ativa (5363ms)
+    √ CT01-V1 / CT02-R4: nega o acesso com CPF não cadastrado
+    √ CT01-V2 / CT02-R3: nega o acesso com CPF cadastrado e senha incorreta
+    √ CT02-R2: nega o acesso a funcionário com conta inativa, mesmo com a senha correta (BUG004)
+    √ CT01-V3: não autoriza o acesso com CPF e senha vazios
+    √ RF04: o botão Sair encerra a navegação na área logada e volta à tela de login
+
+
+  6 passing (11s)
+
+[mochawesome] Report JSON saved to C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons\mochawesome.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     10 seconds                                                                       │
+  │ Spec Ran:     01-autenticacao.cy.js                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  02-cadastro-produto.cy.js                                                       (2 of 3)
+
+
+  Fluxo 2 — Cadastro de produto (RF05)
+    CT06 — campos obrigatórios (Particionamento de Equivalência)
+      √ CT06: cadastra o produto com todos os campos preenchidos corretamente
+      √ CT06-V1: não cadastra o produto com o nome vazio
+      √ CT06-V2: não cadastra o produto com o valor sem preenchimento
+      √ CT06-V3: não cadastra o produto com a marca vazia
+    CT07 — produto duplicado (Particionamento de Equivalência)
+      √ CT07: não cadastra novamente um produto que já existe (BUG007)
+    CT08 — limites de quantidade e valor (Análise de Valor-Limite)
+      √ CT08: quantidade = -1 (abaixo do limite) é rejeitada
+      √ CT08: quantidade = 0 (abaixo do limite) é rejeitada
+      √ CT08: quantidade = 1 (no limite) é aceita
+      √ CT08: quantidade = 2 (acima do limite) é aceita
+      √ CT08: valor = -1 (abaixo do limite) é rejeitado (BUG008)
+      √ CT08: valor = 0 (abaixo do limite) é rejeitado (BUG008)
+      √ CT08: valor = 1 (no limite (exclusivo)) é rejeitado (BUG008)
+      √ CT08: valor = 2 (acima do limite) é aceito (BUG008)
+    CT09 — limite da data de validade (Análise de Valor-Limite)
+      √ CT09: validade no dia anterior é rejeitada (BUG009)
+      √ CT09: validade no dia atual é rejeitada (BUG009)
+      √ CT09: validade no dia posterior é aceita (BUG009)
+
+
+  16 passing (35s)
+
+[mochawesome] Report JSON saved to C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons\mochawesome_001.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        16                                                                               │
+  │ Passing:      16                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     34 seconds                                                                       │
+  │ Spec Ran:     02-cadastro-produto.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  03-consulta-produtos.cy.js                                                      (3 of 3)
+
+
+  Fluxo 3 — Consulta de produtos (RF07, RF18)
+    √ CT21 / RF07: lista cada produto retornado pela API com ID, nome, tipo e quantidade
+    √ RF07: expande a linha e exibe o detalhe do lote do produto
+    √ CT21-V3 / RF07: com a API sem produtos, exibe a tabela vazia sem erro
+
+
+  3 passing (4s)
+
+[mochawesome] Report JSON saved to C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons\mochawesome_002.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     03-consulta-produtos.cy.js                                                       │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Start generate report process
+Read and merge jsons from "C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons"
+Enhance report
+Create HTML report
+HTML report successfully created!
+C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\index.html
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  01-autenticacao.cy.js                    00:10        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  02-cadastro-produto.cy.js                00:34       16       16        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  03-consulta-produtos.cy.js               00:04        3        3        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:49       25       25        -        -        -  
+

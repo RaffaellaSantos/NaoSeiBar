@@ -18,7 +18,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { useState } from "react";
 
 // Tipos para as colunas e linhas
-type Column = {
+export type Column = {
   id: string;
   label: string;
   align?: "left" | "right" | "center";
@@ -46,28 +46,33 @@ type RowData = {
 interface CollapsibleTableProps {
   columns: Column[];
   rows: RowData[];
-  onEdit: (row: RowData) => void;
-  onDelete: (row: RowData) => void;
+  onEdit?: (row: RowData) => void;
+  onDelete?: (row: RowData) => void;
   onClick: () => void;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  emptyMessage?: string;
 }
 
 // Função para criar a linha
 function Row(props: {
   row: RowData;
   columns: Column[];
-  onEdit: any;
-  onDelete: any;
+  onEdit?: (row: RowData) => void;
+  onDelete?: (row: RowData) => void;
 }) {
   const { row, columns, onEdit, onDelete } = props;
   const [open, setOpen] = useState<boolean>(false);
 
   return (
     <>
-      <TableRow sx={{ "& > *": { borderBottom: "unset" } }}>
+      <TableRow data-cy="linha-produto" sx={{ "& > *": { borderBottom: "unset" } }}>
         {/* Colunas da tabela */}
         {columns.map((column, index) => (
-          <TableCell key={index} align={column.align || "left"}>
-            {column.id === "validade" ? new Date(row[column.id]).toLocaleDateString() : row[column.id]}
+          <TableCell key={index} data-cy={`celula-${column.id}`} align={column.align || "left"}>
+            {column.id === "validade"
+              ? new Date(row.validade).toLocaleDateString()
+              : String(row[column.id as keyof RowData] ?? "")}
           </TableCell>
         ))}
 
@@ -78,14 +83,14 @@ function Row(props: {
             <IconButton
               aria-label="edit"
               size="small"
-              onClick={() => onEdit(row)} // Chama a função de edição
+              onClick={() => onEdit?.(row)} // Chama a função de edição
             >
               <EditIcon />
             </IconButton>
             <IconButton
               aria-label="delete"
               size="small"
-              onClick={() => onDelete(row)} // Chama a função de exclusão
+              onClick={() => onDelete?.(row)} // Chama a função de exclusão
             >
               <DeleteIcon />
             </IconButton>
@@ -107,7 +112,7 @@ function Row(props: {
           colSpan={columns.length + 1}
         >
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <Box sx={{ margin: 1 }}>
+            <Box data-cy="detalhe-lote" sx={{ margin: 1 }}>
               <Typography variant="h6" gutterBottom component="div">
                 Lote Detalhado
               </Typography>
@@ -148,16 +153,27 @@ const CollapsibleTable = ({
   onEdit,
   onDelete,
   onClick,
+  searchValue,
+  onSearchChange,
+  emptyMessage,
 }: CollapsibleTableProps) => {
   return (
     <TableContainer component={Paper}>
       <div className="flex justify-end gap-8 h-10 my-6 px-5">
-        <input className="w-1/4 bg-background rounded-xl" />
-        <button className="bg-foreground text-background rounded-xl" onClick={onClick}>
+        <input
+          data-cy="busca-produtos"
+          type="search"
+          placeholder="Buscar por nome"
+          aria-label="Buscar produto por nome"
+          className="w-1/4 bg-background rounded-xl px-3"
+          value={searchValue ?? ""}
+          onChange={(e) => onSearchChange?.(e.target.value)}
+        />
+        <button data-cy="abrir-cadastro-produto" className="bg-foreground text-background rounded-xl" onClick={onClick}>
           Cadastrar produto
         </button>
       </div>
-      <Table aria-label="collapsible table">
+      <Table data-cy="tabela-produtos" aria-label="collapsible table">
         <TableHead>
           <TableRow>
             {/* Cabeçalhos de colunas */}
@@ -171,9 +187,16 @@ const CollapsibleTable = ({
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row, index) => (
+          {rows.length === 0 && emptyMessage && (
+            <TableRow>
+              <TableCell data-cy="tabela-mensagem" colSpan={columns.length + 1} align="center">
+                {emptyMessage}
+              </TableCell>
+            </TableRow>
+          )}
+          {rows.map((row) => (
             <Row
-              key={index}
+              key={row.id}
               row={row}
               columns={columns}
               onEdit={onEdit}

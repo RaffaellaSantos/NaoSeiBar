@@ -1,0 +1,79 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.5.1                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.12.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (defeitos-conhecidos.cy.js)                                            │
+  │ Searched:       cypress/e2e/bugs-abertos/**/*.cy.js                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+Remove output folder C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\bugs-abertos
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  defeitos-conhecidos.cy.js                                                       (1 of 1)
+
+
+  Defeitos conhecidos — Autenticação
+    √ BUG001 (CT01-V1): CPF não cadastrado exibe "Usuário não cadastrado."
+    √ BUG002 (CT01-V2): senha incorreta exibe "Login inválido"
+    √ BUG003 (CT01-V3): campos vazios não enviam o formulário e sinalizam os campos obrigatórios
+
+  Defeitos conhecidos — Cadastro de produto
+    √ BUG005 (CT06): após cadastro válido, exibe "Produto cadastrado" e fecha o modal
+    √ BUG006 (CT06-V1): campo obrigatório vazio exibe "Ainda há campos obrigatórios para serem preenchidos."
+
+  Defeitos conhecidos — Consulta de produtos
+    √ BUG010 (CT10): a busca por nome exibe apenas os produtos correspondentes
+    √ BUG010 (CT10 variação inválida): busca sem correspondência não exibe produtos
+    √ NOVO-01 (RF07): um produto recém-cadastrado aparece na listagem, mesmo com mais de 10 produtos
+    √ NOVO-02 (RF07): com a API fora do ar, a tela de produtos continua utilizável
+
+
+  9 passing (13s)
+
+[mochawesome] Report JSON saved to C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\bugs-abertos\.jsons\mochawesome.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        9                                                                                │
+  │ Passing:      9                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     13 seconds                                                                       │
+  │ Spec Ran:     defeitos-conhecidos.cy.js                                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Start generate report process
+Read and merge jsons from "C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\bugs-abertos\.jsons"
+Enhance report
+Create HTML report
+HTML report successfully created!
+C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\bugs-abertos\index.html
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  defeitos-conhecidos.cy.js                00:13        9        9        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:13        9        9        -        -        -  
+

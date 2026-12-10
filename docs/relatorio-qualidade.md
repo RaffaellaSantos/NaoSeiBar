@@ -4,7 +4,7 @@ Relatório da qualidade do backend do **Não Sei Bar** (`nao-sei-bar-backend/NSB
 
 - **Data de referência:** 09/12/2026
 - **Branch:** `testes-extras`
-- **Escopo:** backend .NET (`NSB-API`). O frontend Next.js não possui testes automatizados e está fora deste relatório.
+- **Escopo:** backend .NET (`NSB-API`). O frontend Next.js está fora deste relatório: seus testes de interface (Cypress) estão documentados no [README](../README.md#testes-de-interface-cypress) e em [rastreabilidade-testes-ui.md](rastreabilidade-testes-ui.md).
 
 A documentação de como executar os testes e de como os mocks foram usados está em [nao-sei-bar-backend/NSB-API.Tests/README.md](../nao-sei-bar-backend/NSB-API.Tests/README.md).
 
@@ -63,7 +63,7 @@ A documentação de como executar os testes e de como os mocks foram usados est�
 
 Tempo de execução da suíte: **≈ 0,6 s** (sem banco de dados externo).
 
-Além dos testes unitários, o projeto já possui **13 cenários de teste de API** no Insomnia (`Insomnia_2026-12-08-13-20-43.yaml`), que exercitam a aplicação de ponta a ponta com MySQL.
+Além dos testes unitários, o projeto já possui **13 cenários de teste de API** no Insomnia (`Insomnia_2026-12-08-13-20-43.yaml`), que exercitam a aplicação de ponta a ponta com MySQL. Também tem **34 testes de interface com Cypress** (25 de fluxos críticos e 9 de regressão de bugs), que passam pelo frontend, pela API e pelo MySQL ([rastreabilidade](rastreabilidade-testes-ui.md)).
 
 ### 2.2 Cobertura de Código
 
@@ -198,7 +198,7 @@ Os defeitos abertos foram apenas registrados, sem correção, porque alteram reg
 - não aplica restrições de unicidade;
 - compara texto diferenciando maiúsculas e minúsculas, enquanto a collation padrão do MySQL não diferencia (no MySQL, "skol" e "Skol" contam como duplicados).
 
-Os testes unitários verificam a lógica dos serviços, mas não o mapeamento para o MySQL. Os testes do Insomnia continuam necessários, e um próximo passo seria executá-los no CI com um container MySQL (Testcontainers ou `services:` do GitHub Actions).
+Os testes unitários verificam a lógica dos serviços, mas não o mapeamento para o MySQL. Os testes do Insomnia e os testes de interface com Cypress, que rodam sobre o MySQL real, continuam necessários. Um próximo passo seria executá-los no CI com um container MySQL (Testcontainers ou `services:` do GitHub Actions).
 
 **Limitações dos mocks.** Os serviços dependem da classe concreta `AppDbContext`, e os controllers das classes concretas dos serviços, sem interfaces. Isso obrigou a duas soluções:
 
@@ -224,4 +224,4 @@ Em ordem de prioridade:
 3. **Atualizar os pacotes vulneráveis (DEF-10)** e alinhar as versões do EF Core e do Pomelo.
 4. **Decidir a regra de duplicidade de produto (DEF-06)** e corrigir a autoexclusão em `AlterarProduto` (DEF-08), sempre começando por um teste que falha.
 5. **Introduzir interfaces** (`IGestorService`, `IRhService`, `ILoginService`) para permitir testes de controller isolados com Moq.
-6. **Executar a coleção do Insomnia no CI** com MySQL em container (ex.: via Inso CLI) para cobrir o que o banco InMemory não cobre.
+6. **Executar a coleção do Insomnia e os testes Cypress no CI** com MySQL em container (ex.: Inso CLI para o Insomnia e `cypress run` com a API e o frontend no ar), para cobrir o que o banco InMemory não cobre.
