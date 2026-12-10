@@ -4,8 +4,8 @@ import { produtoValido } from "../../support/dados";
 // Requisitos: RF07 (Consulta de Produtos) e RF18 (Relatório de Quantidade)
 // Casos manuais: CT10 e CT21
 //
-// A busca por nome e o filtro por tipo (CT10) não funcionam na tela (BUG010):
-// esses cenários estão na suíte de defeitos conhecidos.
+// A busca por nome (CT10, BUG010 corrigido) é verificada na suíte de
+// defeitos conhecidos, junto com NOVO-01 e NOVO-02.
 describe("Fluxo 3 — Consulta de produtos (RF07, RF18)", () => {
   let gestor;
   let produto;
@@ -92,6 +92,7 @@ describe("Fluxo 3 — Consulta de produtos (RF07, RF18)", () => {
       .and("contain.text", "Tipo")
       .and("contain.text", "Quantidade");
     linhas().should("have.length", 0);
+    cy.get("[data-cy=tabela-mensagem]").should("have.text", "Nenhum produto cadastrado.");
     cy.get("[data-cy=abrir-cadastro-produto]").should("be.enabled");
   });
 });

@@ -21,9 +21,10 @@ describe("Fluxo 1 — Autenticação (RF02, RF04)", () => {
     cy.get("[data-cy=login-cpf]").should("be.visible");
   });
 
-  // O sistema avisa a falha de login com window.alert("Falha no login").
-  const deveNegarAcesso = () => {
-    cy.get("@alerta").should("have.been.calledOnceWith", "Falha no login");
+  // O sistema avisa a falha de login com window.alert, com a mensagem do
+  // Plano de Teste para cada caso (BUG001, BUG002 e BUG003 corrigidos).
+  const deveNegarAcesso = (mensagem) => {
+    cy.get("@alerta").should("have.been.calledOnceWith", mensagem);
     cy.location("pathname").should("eq", "/");
     cy.get("[data-cy=login-entrar]").should("be.visible");
   };
@@ -48,7 +49,7 @@ describe("Fluxo 1 — Autenticação (RF02, RF04)", () => {
     cy.get("[data-cy=login-entrar]").click();
 
     cy.wait("@login").its("response.statusCode").should("eq", 401);
-    deveNegarAcesso();
+    deveNegarAcesso("Usuário não cadastrado.");
   });
 
   it("CT01-V2 / CT02-R3: nega o acesso com CPF cadastrado e senha incorreta", () => {
@@ -56,7 +57,7 @@ describe("Fluxo 1 — Autenticação (RF02, RF04)", () => {
     cy.get("[data-cy=login-entrar]").click();
 
     cy.wait("@login").its("response.statusCode").should("eq", 401);
-    deveNegarAcesso();
+    deveNegarAcesso("Login inválido");
   });
 
   it("CT02-R2: nega o acesso a funcionário com conta inativa, mesmo com a senha correta (BUG004)", () => {
@@ -65,7 +66,7 @@ describe("Fluxo 1 — Autenticação (RF02, RF04)", () => {
     cy.get("[data-cy=login-entrar]").click();
 
     cy.wait("@login").its("response.statusCode").should("eq", 401);
-    deveNegarAcesso();
+    deveNegarAcesso("Login inválido");
   });
 
   it("CT01-V3: não autoriza o acesso com CPF e senha vazios", () => {
@@ -73,7 +74,11 @@ describe("Fluxo 1 — Autenticação (RF02, RF04)", () => {
     cy.get("[data-cy=login-senha]").should("have.value", "");
     cy.get("[data-cy=login-entrar]").click();
 
-    deveNegarAcesso();
+    deveNegarAcesso("Campos Obrigatórios para login");
+    // A validação é feita na tela: o formulário não chega a ser enviado.
+    cy.get("@login.all").should("have.length", 0);
+    cy.get("[data-cy=login-cpf]").should("have.attr", "aria-invalid", "true");
+    cy.get("[data-cy=login-senha]").should("have.attr", "aria-invalid", "true");
   });
 
   it("RF04: o botão Sair encerra a navegação na área logada e volta à tela de login", () => {

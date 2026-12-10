@@ -1,18 +1,17 @@
 "use client";
 
-import { Rows3 } from "lucide";
 import GenericTable, { Column } from "../components/genericTable";
 import Navbar from "../components/navbar";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import RegisterProductPopup from "../components/popups/RegisterProductPopup";
 import { Product } from "../interfaces/ProductInterface";
 import { getProducts } from "../services/GetProduct";
 
 export default function ProductPage() {
   const [isOpen, setIsOpen] = useState(false);
-  const [products, setProducts] = useState<any[]>([
-    
-  ]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [busca, setBusca] = useState("");
+  const [erroAoCarregar, setErroAoCarregar] = useState(false);
   const columns: Column[] = [
     { id: "id", label: "ID", align: "left" },
     { id: "nome", label: "Nome", align: "right" },
@@ -20,18 +19,36 @@ export default function ProductPage() {
     { id: "quantidade", label: "Quantidade", align: "right" },
   ];
 
-  useEffect(() => {
-    const fecthProducts = async () => {
-      const products = await getProducts()
-      setProducts(products)
-      console.log(products)
+  const carregarProdutos = useCallback(async () => {
+    try {
+      setProducts(await getProducts());
+      setErroAoCarregar(false);
+    } catch (err) {
+      // API fora do ar: a tela continua utilizável, com a tabela vazia e o aviso.
+      console.error(err);
+      setProducts([]);
+      setErroAoCarregar(true);
     }
-    fecthProducts();
-  }, []) 
+  }, []);
 
-  const rows = products;
+  useEffect(() => {
+    carregarProdutos();
+  }, [carregarProdutos]);
+
+  const rows = useMemo(() => {
+    const termo = busca.trim().toLocaleLowerCase("pt-BR");
+    if (!termo) return products;
+    return products.filter((p) => (p.nome ?? "").toLocaleLowerCase("pt-BR").includes(termo));
+  }, [products, busca]);
+
+  const mensagemTabelaVazia = erroAoCarregar
+    ? undefined
+    : busca.trim()
+      ? "Nenhum produto encontrado."
+      : "Nenhum produto cadastrado.";
+
   const handleRegisterButton = () => {
-    setIsOpen(!isOpen);
+    setIsOpen(true);
   };
 
   // Import the functions you need from the SDKs you need
@@ -58,15 +75,28 @@ export default function ProductPage() {
       <Navbar />
       <div className="px-24">
         <h1 className="py-7">Produtos</h1>
+        {erroAoCarregar && (
+          <div data-cy="erro-produtos" role="alert" className="mb-4 flex items-center gap-4 text-red-700">
+            <span>Não foi possível carregar os produtos.</span>
+            <button className="underline" onClick={carregarProdutos}>
+              Tentar novamente
+            </button>
+          </div>
+        )}
         <div>
           <GenericTable
             columns={columns}
             rows={rows}
             onClick={handleRegisterButton}
+            searchValue={busca}
+            onSearchChange={setBusca}
+            emptyMessage={mensagemTabelaVazia}
           />
         </div>
       </div>
-      {isOpen && <RegisterProductPopup />}
+      {isOpen && (
+        <RegisterProductPopup onClose={() => setIsOpen(false)} onCadastrado={carregarProdutos} />
+      )}
     </>
   );
 }

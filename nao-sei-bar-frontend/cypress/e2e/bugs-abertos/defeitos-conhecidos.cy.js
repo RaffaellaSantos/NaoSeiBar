@@ -3,10 +3,10 @@ import { gerarCpf, produtoValido, textoUnico } from "../../support/dados";
 // Suíte de defeitos conhecidos
 //
 // Cada teste verifica o comportamento ESPERADO pelo Plano de Teste em um ponto
-// onde há bug com status "Aberto" no Bug Report (ou defeito novo encontrado
-// pela automação). Enquanto o defeito existir, o teste FALHA: a falha é a
-// evidência do bug. Quando o bug for corrigido, o teste passa a ser
-// regressão e pode ser movido para cypress/e2e/fluxos.
+// onde havia bug com status "Aberto" no Bug Report (ou defeito novo encontrado
+// pela automação). Enquanto o defeito existia, o teste FALHAVA: a falha era a
+// evidência do bug. Os defeitos foram corrigidos no frontend e os testes
+// passaram a ser regressão.
 //
 // Executar com: npm run test:e2e:bugs
 
@@ -162,18 +162,12 @@ describe("Defeitos conhecidos — Consulta de produtos", () => {
     cy.intercept("GET", "**/api/Gestor/ListarProdutos*", { forceNetworkError: true }).as(
       "listarFalha"
     );
-    // A tela registra no console o resultado da busca (products) depois de
-    // tratar a resposta: o teste espera esse registro para só então verificar
-    // o estado final da tela. O login é uma navegação do lado do cliente, então
-    // o espião instalado na tela de login continua valendo em /produtos.
-    cy.visit("/");
-    cy.window().then((win) => cy.spy(win.console, "log").as("consoleLog"));
-    cy.preencherLogin(gestor.cpf, gestor.senha);
-    cy.get("[data-cy=login-entrar]").click();
-    cy.location("pathname").should("eq", "/produtos");
+    cy.entrarNoSistema(gestor);
 
     cy.wait("@listarFalha");
-    cy.get("@consoleLog").should("have.been.calledWith", undefined);
+    cy.get("[data-cy=erro-produtos]")
+      .should("be.visible")
+      .and("contain.text", "Não foi possível carregar os produtos.");
 
     cy.get("[data-cy=tabela-produtos]").should("be.visible");
     cy.get("[data-cy=abrir-cadastro-produto]").click();

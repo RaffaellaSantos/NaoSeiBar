@@ -1,5 +1,4 @@
 
-
 ================================================================================
 
   (Run Starting)
@@ -19,7 +18,7 @@ Switch to Chrome or another installed browser to avoid a breaking change when yo
 
 Read more about supported browsers: https://on.cypress.io/launching-browsers
 
-Remove output folder cypress\reports\fluxos
+Remove output folder C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     
@@ -27,7 +26,7 @@ Remove output folder cypress\reports\fluxos
 
 
   Fluxo 1 — Autenticação (RF02, RF04)
-    √ CT01 / CT02-R1: autoriza o acesso com CPF cadastrado, senha correta e conta ativa
+    √ CT01 / CT02-R1: autoriza o acesso com CPF cadastrado, senha correta e conta ativa (5363ms)
     √ CT01-V1 / CT02-R4: nega o acesso com CPF não cadastrado
     √ CT01-V2 / CT02-R3: nega o acesso com CPF cadastrado e senha incorreta
     √ CT02-R2: nega o acesso a funcionário com conta inativa, mesmo com a senha correta (BUG004)
@@ -35,9 +34,9 @@ Remove output folder cypress\reports\fluxos
     √ RF04: o botão Sair encerra a navegação na área logada e volta à tela de login
 
 
-  6 passing (12s)
+  6 passing (11s)
 
-[mochawesome] Report JSON saved to cypress\reports\fluxos\.jsons\mochawesome.json
+[mochawesome] Report JSON saved to C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons\mochawesome.json
 
 
   (Results)
@@ -50,7 +49,7 @@ Remove output folder cypress\reports\fluxos
   │ Skipped:      0                                                                                │
   │ Screenshots:  0                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     11 seconds                                                                       │
+  │ Duration:     10 seconds                                                                       │
   │ Spec Ran:     01-autenticacao.cy.js                                                            │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
@@ -83,9 +82,9 @@ Remove output folder cypress\reports\fluxos
       √ CT09: validade no dia posterior é aceita (BUG009)
 
 
-  16 passing (50s)
+  16 passing (35s)
 
-[mochawesome] Report JSON saved to cypress\reports\fluxos\.jsons\mochawesome_001.json
+[mochawesome] Report JSON saved to C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons\mochawesome_001.json
 
 
   (Results)
@@ -98,7 +97,7 @@ Remove output folder cypress\reports\fluxos
   │ Skipped:      0                                                                                │
   │ Screenshots:  0                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     50 seconds                                                                       │
+  │ Duration:     34 seconds                                                                       │
   │ Spec Ran:     02-cadastro-produto.cy.js                                                        │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
@@ -114,9 +113,9 @@ Remove output folder cypress\reports\fluxos
     √ CT21-V3 / RF07: com a API sem produtos, exibe a tabela vazia sem erro
 
 
-  3 passing (6s)
+  3 passing (4s)
 
-[mochawesome] Report JSON saved to cypress\reports\fluxos\.jsons\mochawesome_002.json
+[mochawesome] Report JSON saved to C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons\mochawesome_002.json
 
 
   (Results)
@@ -129,16 +128,16 @@ Remove output folder cypress\reports\fluxos
   │ Skipped:      0                                                                                │
   │ Screenshots:  0                                                                                │
   │ Video:        false                                                                            │
-  │ Duration:     6 seconds                                                                        │
+  │ Duration:     4 seconds                                                                        │
   │ Spec Ran:     03-consulta-produtos.cy.js                                                       │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
 
 Start generate report process
-Read and merge jsons from "cypress\reports\fluxos\.jsons"
+Read and merge jsons from "C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\.jsons"
 Enhance report
 Create HTML report
 HTML report successfully created!
-cypress\reports\fluxos\index.html
+C:\Users\agrda\OneDrive\Área de Trabalho\NaoSeiBar\nao-sei-bar-frontend\cypress\reports\fluxos\index.html
 
 ================================================================================
 
@@ -147,11 +146,11 @@ cypress\reports\fluxos\index.html
 
        Spec                                              Tests  Passing  Failing  Pending  Skipped  
   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
-  │ ✔  01-autenticacao.cy.js                    00:11        6        6        -        -        - │
+  │ ✔  01-autenticacao.cy.js                    00:10        6        6        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  02-cadastro-produto.cy.js                00:50       16       16        -        -        - │
+  │ ✔  02-cadastro-produto.cy.js                00:34       16       16        -        -        - │
   ├────────────────────────────────────────────────────────────────────────────────────────────────┤
-  │ ✔  03-consulta-produtos.cy.js               00:06        3        3        -        -        - │
+  │ ✔  03-consulta-produtos.cy.js               00:04        3        3        -        -        - │
   └────────────────────────────────────────────────────────────────────────────────────────────────┘
-    ✔  All specs passed!                        01:08       25       25        -        -        -  
+    ✔  All specs passed!                        00:49       25       25        -        -        -  
 

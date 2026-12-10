@@ -4,11 +4,14 @@
 
 API RESTful desenvolvida para o gerenciamento operacional do **Não Sei Bar (NSB)**, contemplando o controle de funcionários, autenticação de usuários por status de ativação e gerenciamento completo (CRUD) do estoque de bebidas e produtos.
 
+O repositório também traz o **frontend web** em Next.js ([`nao-sei-bar-frontend`](nao-sei-bar-frontend)), com as telas de login, consulta e cadastro de produtos, testado com **Cypress**.
+
 ---
 
 ## Índice
 
 - [Sobre o Projeto](#sobre-o-projeto)
+- [Visão Geral dos Testes](#visão-geral-dos-testes)
 - [Funcionalidades e Regras de Negócio](#funcionalidades-e-regras-de-negócio)
 - [Documentação dos Endpoints](#documentação-dos-endpoints)
 - [Testes Automatizados no Insomnia (NSB API)](#testes-automatizados-no-insomnia-nsb-api)
@@ -29,6 +32,25 @@ A **NSB API** centraliza as operações internas de um bar, dividindo-se em trê
 1. **Gestão de Funcionários:** Cadastro e consulta de colaboradores por CPF, com definição de cargo, carga horária, salário e status contratual.
 2. **Autenticação e Login:** Validação de credenciais (`Cpf` e `Senha`) com bloqueio automático para colaboradores inativos.
 3. **Gestão de Estoque (Gestor):** Cadastro, listagem com filtro por categoria, consulta individual, edição e exclusão de produtos, garantindo integridade contra duplicidades e valores fora de faixa.
+
+| Pasta | Conteúdo |
+| :--- | :--- |
+| [`nao-sei-bar-backend/NSB-API`](nao-sei-bar-backend/NSB-API) | API em ASP.NET Core (.NET 10) com MySQL |
+| [`nao-sei-bar-backend/NSB-API.Tests`](nao-sei-bar-backend/NSB-API.Tests) | Testes unitários do backend |
+| [`nao-sei-bar-frontend`](nao-sei-bar-frontend) | Frontend em Next.js e testes de interface (Cypress) |
+| [`docs`](docs) | Relatório de qualidade e rastreabilidade dos testes de interface |
+
+---
+
+## Visão Geral dos Testes
+
+O projeto é testado em três camadas:
+
+| Camada | Ferramenta | O que cobre | Onde roda | Detalhes |
+| :--- | :--- | :--- | :--- | :--- |
+| Unitária | xUnit, Moq, EF Core InMemory | Serviços, controllers, validador e DTOs do backend (106 testes) | Local e GitHub Actions | [Testes Unitários e Qualidade](#testes-unitários-e-qualidade) |
+| API (integração) | Insomnia | 13 cenários de ponta a ponta na API, com MySQL | Local | [Testes Automatizados no Insomnia](#testes-automatizados-no-insomnia-nsb-api) |
+| Interface (E2E) | Cypress 16 | 3 fluxos críticos pela tela (25 testes) e regressão dos bugs corrigidos (9 testes), com API e MySQL reais | Local | [Testes de Interface (Cypress)](#testes-de-interface-cypress) |
 
 ---
 
@@ -145,9 +167,9 @@ Suíte de testes funcionais de interface (E2E) escrita com **Cypress 16**. Fica 
 | 1. Autenticação (login, conta inativa, sair) | [`fluxos/01-autenticacao.cy.js`](nao-sei-bar-frontend/cypress/e2e/fluxos/01-autenticacao.cy.js) | 6 | CT01, CT02 |
 | 2. Cadastro de produto | [`fluxos/02-cadastro-produto.cy.js`](nao-sei-bar-frontend/cypress/e2e/fluxos/02-cadastro-produto.cy.js) | 16 | CT06, CT07, CT08, CT09 |
 | 3. Consulta de produtos | [`fluxos/03-consulta-produtos.cy.js`](nao-sei-bar-frontend/cypress/e2e/fluxos/03-consulta-produtos.cy.js) | 3 | CT21, RF07 |
-| Defeitos conhecidos (bugs abertos) | [`bugs-abertos/defeitos-conhecidos.cy.js`](nao-sei-bar-frontend/cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js) | 9 | CT01, CT06, CT10, RF07 |
+| Defeitos conhecidos (bugs corrigidos) | [`bugs-abertos/defeitos-conhecidos.cy.js`](nao-sei-bar-frontend/cypress/e2e/bugs-abertos/defeitos-conhecidos.cy.js) | 9 | CT01, CT06, CT10, RF07 |
 
-A suíte principal (fluxos) deve passar inteira. A suíte de **defeitos conhecidos** verifica o comportamento esperado pelo Plano de Teste nos pontos onde há bug aberto no Bug Report. Por isso ela **falha de propósito** enquanto os bugs não forem corrigidos: cada falha é a evidência de um defeito.
+A suíte principal (fluxos) deve passar inteira. A suíte de **defeitos conhecidos** verifica o comportamento esperado pelo Plano de Teste nos pontos que tinham bug aberto no Bug Report (BUG001, BUG002, BUG003, BUG005, BUG006 e BUG010) ou defeito encontrado pela automação (NOVO-01 e NOVO-02). Ela falhava enquanto os bugs existiam: cada falha era a evidência de um defeito. Com a correção no frontend, a suíte passa e serve de teste de regressão.
 
 ### Pré-requisitos
 
@@ -181,7 +203,7 @@ npm run dev
 # Terminal 3 — testes
 cd nao-sei-bar-frontend
 npm run test:e2e        # suíte principal: 3 fluxos críticos (25 testes)
-npm run test:e2e:bugs   # defeitos conhecidos (9 testes; falham enquanto os bugs estiverem abertos)
+npm run test:e2e:bugs   # defeitos conhecidos (9 testes; regressão dos bugs corrigidos)
 npm run cy:open         # modo interativo (opcional)
 ```
 
@@ -204,7 +226,7 @@ Para usar outros endereços, defina as variáveis `CYPRESS_BASE_URL` (frontend) 
 | Suíte | Resultado | Relatório HTML (mochawesome) | Log do console |
 | :--- | :--- | :--- | :--- |
 | Fluxos críticos | **25 de 25 passaram** | [`reports/fluxos/index.html`](nao-sei-bar-frontend/cypress/reports/fluxos/index.html) | [`execucao.log`](nao-sei-bar-frontend/cypress/reports/fluxos/execucao.log) |
-| Defeitos conhecidos | **9 falhas esperadas** (bugs abertos) | [`reports/bugs-abertos/index.html`](nao-sei-bar-frontend/cypress/reports/bugs-abertos/index.html) | [`execucao.log`](nao-sei-bar-frontend/cypress/reports/bugs-abertos/execucao.log) |
+| Defeitos conhecidos | **9 de 9 passaram** (bugs corrigidos) | [`reports/bugs-abertos/index.html`](nao-sei-bar-frontend/cypress/reports/bugs-abertos/index.html) | [`execucao.log`](nao-sei-bar-frontend/cypress/reports/bugs-abertos/execucao.log) |
 
 Os relatórios são regenerados a cada execução. O relatório HTML traz o resultado de cada teste e as capturas de tela das falhas.
 
@@ -216,7 +238,7 @@ A tabela que liga cada teste ao caso de teste manual (Entrega 1), ao requisito e
 
 ## Testes Unitários e Qualidade
 
-Além da coleção do Insomnia, o backend possui uma suíte de **testes unitários** (`nao-sei-bar-backend/NSB-API.Tests`) com xUnit, Moq e EF Core InMemory, que roda sem banco de dados:
+Além da coleção do Insomnia e dos [testes de interface com Cypress](#testes-de-interface-cypress), o backend possui uma suíte de **testes unitários** (`nao-sei-bar-backend/NSB-API.Tests`) com xUnit, Moq e EF Core InMemory, que roda sem banco de dados:
 
 ```bash
 cd nao-sei-bar-backend
@@ -229,7 +251,7 @@ dotnet test NSB-API.Tests/NSB-API.Tests.csproj
 | Cobertura de linhas / ramos | 96,7% / 100% |
 | Score de mutação (Stryker.NET) | 98,90% |
 
-O pipeline do GitHub Actions executa a suíte, a cobertura e o teste de mutação a cada push e pull request.
+O pipeline do GitHub Actions executa a suíte, a cobertura e o teste de mutação a cada push e pull request. Os testes do Insomnia e do Cypress ainda não rodam no CI: dependem da API e do MySQL (e, no Cypress, também do frontend) em execução, e são executados localmente.
 
 - Como executar, estrutura e uso de mocks: [NSB-API.Tests/README.md](nao-sei-bar-backend/NSB-API.Tests/README.md)
 - Métricas, TDD, defeitos e análise crítica: [docs/relatorio-qualidade.md](docs/relatorio-qualidade.md)
@@ -244,18 +266,31 @@ O pipeline do GitHub Actions executa a suíte, a cobertura e o teste de mutaçã
    cd NaoSeiBar
    ```
 
-2. **Configure a conexão com o banco de dados:**
-   - Ajuste a string de conexão no arquivo `appsettings.json` (ou `appsettings.Development.json`) de acordo com o seu ambiente local.
+2. **Suba o banco de dados (MySQL no Docker, porta 3307):**
+   ```bash
+   cd nao-sei-bar-backend/NSB-API
+   docker compose up -d
+   ```
+   - Para usar outro banco, ajuste a string de conexão no arquivo `appsettings.json` (ou `appsettings.Development.json`) de acordo com o seu ambiente local.
 
-3. **Aplique as migrations no banco de dados:**
+3. **Aplique as migrations no banco de dados** (na pasta `nao-sei-bar-backend/NSB-API`):
    ```bash
    dotnet ef database update
    ```
 
-4. **Inicie a aplicação:**
+4. **Inicie a API** (http://localhost:5105):
    ```bash
-   dotnet run
+   dotnet run --launch-profile http
    ```
 
-5. **Valide os endpoints:**
-   - Acesse a documentação interativa (Swagger, se habilitado) ou execute a suíte **NSB API** no Insomnia.
+5. **Inicie o frontend** (http://localhost:3000), em outro terminal:
+   ```bash
+   cd nao-sei-bar-frontend
+   npm ci
+   npm run dev
+   ```
+
+6. **Valide a aplicação:**
+   - **API:** acesse a documentação interativa (Swagger, se habilitado) ou execute a suíte **NSB API** no Insomnia.
+   - **Interface:** com a API e o frontend no ar, rode os testes Cypress (`npm run test:e2e` e `npm run test:e2e:bugs` na pasta `nao-sei-bar-frontend`). Veja [Testes de Interface (Cypress)](#testes-de-interface-cypress).
+   - **Unitários:** `dotnet test NSB-API.Tests/NSB-API.Tests.csproj` na pasta `nao-sei-bar-backend` (não precisa de banco).

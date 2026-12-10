@@ -7,11 +7,12 @@ import { diaUtc, produtoValido } from "../../support/dados";
 // O cadastro é feito pela tela (modal "Cadastrar produto"). Cada teste confere
 // a resposta da API à requisição que a tela enviou e consulta a API para
 // confirmar se o produto foi ou não gravado.
-// As mensagens de sucesso e de erro na tela ainda não existem (BUG005 e
-// BUG006); elas são verificadas na suíte de defeitos conhecidos.
+// Campos obrigatórios vazios são barrados pela própria tela (BUG006
+// corrigido): nesses casos nenhuma requisição é enviada à API.
 describe("Fluxo 2 — Cadastro de produto (RF05)", () => {
   let gestor;
   let idsCriados;
+  let alerta;
 
   before(() => {
     cy.criarFuncionario({ funcao: "GestorDeEstoque" }).then((f) => (gestor = f));
@@ -19,6 +20,8 @@ describe("Fluxo 2 — Cadastro de produto (RF05)", () => {
 
   beforeEach(() => {
     idsCriados = [];
+    alerta = cy.stub().as("alerta");
+    cy.on("window:alert", alerta);
     cy.intercept("GET", "**/api/Gestor/ListarProdutos*").as("listarProdutos");
     cy.intercept("POST", "**/api/Gestor/CadastrarProduto").as("cadastrarProduto");
 
@@ -51,12 +54,29 @@ describe("Fluxo 2 — Cadastro de produto (RF05)", () => {
       expect(response.body.validade).to.match(new RegExp(`^${produto.validade}`));
     });
     cy.produtosComApi("nome", produto.nome).should("have.length", 1);
+    cy.get("@alerta").should("have.been.calledWith", "Produto cadastrado");
+    cy.get("[data-cy=modal-cadastro-produto]").should("not.exist");
   };
 
   const deveRecusar = (statusEsperado, campo, valor) => {
     cy.wait("@cadastrarProduto")
       .its("response.statusCode")
       .should("eq", statusEsperado);
+    cy.produtosComApi(campo, valor).should("have.length", 0);
+    // A mensagem de erro da API é exibida e o modal continua aberto.
+    cy.get("@alerta").should("have.been.calledOnce");
+    cy.get("[data-cy=modal-cadastro-produto]").should("be.visible");
+  };
+
+  // Campo obrigatório vazio: a tela avisa e não envia a requisição.
+  const deveBarrarNaTela = (seletorCampo, campo, valor) => {
+    cy.get("@alerta").should(
+      "have.been.calledOnceWith",
+      "Ainda há campos obrigatórios para serem preenchidos."
+    );
+    cy.get("@cadastrarProduto.all").should("have.length", 0);
+    cy.get(seletorCampo).should("have.attr", "aria-invalid", "true");
+    cy.get("[data-cy=modal-cadastro-produto]").should("be.visible");
     cy.produtosComApi(campo, valor).should("have.length", 0);
   };
 
@@ -72,22 +92,22 @@ describe("Fluxo 2 — Cadastro de produto (RF05)", () => {
       const produto = produtoValido();
       cy.preencherProduto({ ...produto, nome: undefined });
       salvar();
-      deveRecusar(400, "marca", produto.marca);
+      deveBarrarNaTela("[data-cy=produto-nome]", "marca", produto.marca);
     });
 
     it("CT06-V2: não cadastra o produto com o valor sem preenchimento", () => {
       const produto = produtoValido();
       cy.preencherProduto({ ...produto, valor: undefined });
-      cy.get("[data-cy=produto-valor]").should("have.value", "0");
+      cy.get("[data-cy=produto-valor]").should("have.value", "");
       salvar();
-      deveRecusar(400, "nome", produto.nome);
+      deveBarrarNaTela("[data-cy=produto-valor]", "nome", produto.nome);
     });
 
     it("CT06-V3: não cadastra o produto com a marca vazia", () => {
       const produto = produtoValido();
       cy.preencherProduto({ ...produto, marca: undefined });
       salvar();
-      deveRecusar(400, "nome", produto.nome);
+      deveBarrarNaTela("[data-cy=produto-marca]", "nome", produto.nome);
     });
   });
 
@@ -101,6 +121,8 @@ describe("Fluxo 2 — Cadastro de produto (RF05)", () => {
 
       cy.wait("@cadastrarProduto").its("response.statusCode").should("eq", 409);
       cy.produtosComApi("nome", existente.nome).should("have.length", 1);
+      cy.get("@alerta").should("have.been.calledOnceWith", "O produto já existe.");
+      cy.get("[data-cy=modal-cadastro-produto]").should("be.visible");
     });
   });
 

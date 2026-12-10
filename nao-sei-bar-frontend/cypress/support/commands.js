@@ -103,10 +103,10 @@ Cypress.Commands.add("entrarNoSistema", ({ cpf, senha }) => {
 });
 
 // Preenche o modal "Cadastrar produto". Campos ausentes ficam como estão
-// (o modal abre com textos vazios, valor e quantidade 0 e tipo NaoAlcoolico).
+// (o modal abre com todos os campos vazios e tipo NaoAlcoolico).
 Cypress.Commands.add("preencherProduto", (produto) => {
-  // Os campos numéricos são controlados pelo React e voltam para "0" quando
-  // ficam vazios: em vez de clear(), o conteúdo é selecionado e sobrescrito.
+  // Nos campos numéricos o conteúdo é selecionado e sobrescrito, para não
+  // depender do valor que o campo já tenha.
   const campos = {
     nome: { seletor: "[data-cy=produto-nome]", prefixo: "" },
     valor: { seletor: "[data-cy=produto-valor]", prefixo: "{selectall}" },
